@@ -58,7 +58,28 @@ function renderSquare(x, y){
 //fill in this function, and be sure to call the renderSquare function to update the UI!
 //use the gameBoard object defined above, make changes in the gameBoard, then renderSquare.
 //renderSquare takes in the x and y coordinates of the square that should be updated on the board.
-function recursiveFlood(x, y, targetValue, newValue){
-   // YOUR CODE GOES HERE
+function recursiveFlood(x, y, targetValue, newValue) {
+    // Base cases - stop recursing if:
+    
+    // 1. We're out of bounds
+    if (x < 0 || x > 9 || y < 0 || y > 9) return;
+    
+    // 2. This square isn't the color we're trying to flood
+    if (gameBoard[y][x] !== targetValue) return;
+    
+    // 3. This square is already the new color (prevents infinite loops!)
+    if (targetValue === newValue) return;
+    
+    // Update the board state
+    gameBoard[y][x] = newValue;
+    
+    // Update just this square in the UI
+    renderSquare(x, y);
+    
+    // Recurse in all 4 directions
+    recursiveFlood(x + 1, y, targetValue, newValue); // right
+    recursiveFlood(x - 1, y, targetValue, newValue); // left
+    recursiveFlood(x, y + 1, targetValue, newValue); // down
+    recursiveFlood(x, y - 1, targetValue, newValue); // up
 }
 
